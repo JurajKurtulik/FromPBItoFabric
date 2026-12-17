@@ -1,0 +1,78 @@
+{
+ "fabric": {
+  "path": "assets/fabric/fabric.svg",
+  "label": "Microsoft Fabric icon"
+ },
+ "powerbi": {
+  "path": "assets/fabric/powerbi.svg",
+  "label": "Power BI icon"
+ },
+ "onelake": {
+  "path": "assets/fabric/onelake.svg",
+  "label": "OneLake icon"
+ },
+ "datafactory": {
+  "path": "assets/fabric/datafactory.svg",
+  "label": "Data Factory icon"
+ },
+ "dataeng": {
+  "path": "assets/fabric/dataeng.svg",
+  "label": "Data Engineering icon"
+ },
+ "dw": {
+  "path": "assets/fabric/dw.svg",
+  "label": "Data Warehouse icon"
+ },
+ "datascience": {
+  "path": "assets/fabric/datascience.svg",
+  "label": "Data Science icon"
+ },
+ "rti": {
+  "path": "assets/fabric/rti.svg",
+  "label": "Real-Time Intelligence icon"
+ },
+ "databases": {
+  "path": "assets/fabric/databases.svg",
+  "label": "Databases icon"
+ },
+ "copilot": {
+  "path": "assets/fabric/copilot.svg",
+  "label": "Copilot icon"
+ },
+ "purview": {
+  "path": "assets/fabric/purview.svg",
+  "label": "Microsoft Purview icon"
+ },
+ "lakehouse": {
+  "path": "assets/fabric/lakehouse.svg",
+  "label": "Lakehouse icon"
+ },
+ "warehouse": {
+  "path": "assets/fabric/warehouse.svg",
+  "label": "Warehouse icon"
+ },
+ "notebook": {
+  "path": "assets/fabric/notebook.svg",
+  "label": "Notebook icon"
+ },
+ "pipeline": {
+  "path": "assets/fabric/pipeline.svg",
+  "label": "Pipeline icon"
+ },
+ "dataflow": {
+  "path": "assets/fabric/dataflow.svg",
+  "label": "Dataflow Gen2 icon"
+ },
+ "semantic": {
+  "path": "assets/fabric/semantic.svg",
+  "label": "Semantic model icon"
+ },
+ "kqldb": {
+  "path": "assets/fabric/kqldb.svg",
+  "label": "KQL database icon"
+ },
+ "dataagent": {
+  "path": "assets/fabric/dataagent.svg",
+  "label": "Fabric Data Agent icon"
+ }
+}
