@@ -1,4 +1,4 @@
-import { C, Dot, G, Headline, IqGlyph, Light, Plate, S, Shade, Svg, T, Thread, lineD, px } from "../visuals/kit";
+import { C, Dot, G, Headline, Icon, Light, Plate, S, Shade, Svg, T, Thread, lineD, px } from "../visuals/kit";
 
 const W = 13.333, H = 7.5;
 
@@ -7,7 +7,8 @@ const W = 13.333, H = 7.5;
 export default function S21() {
   const floorY = 5.62, dy = floorY - 0.6404 * H;
   const beams: [number, number, string][] = [[1.65, 3.5, "Demand\nforecasting"], [4.15, 3.95, "Unusual inventory\nor margin changes"], [9.35, 3.3, "Customer\ntrends"], [11.7, 3.75, "AI-assisted\nworkflows"]];
-  const L: [string, number, number][] = [["Customer", 5.6, 4.45], ["Order", 6.75, 4.05], ["Product", 7.9, 4.45]];
+  // a tall, narrow lattice: Order sits well above Customer and Product
+  const L: [string, number, number][] = [["Customer", 6.0, 4.55], ["Order", 6.75, 3.15], ["Product", 7.5, 4.55]];
   return (
     <>
       <Light base="#0E0B16" glows={[
@@ -36,9 +37,9 @@ export default function S21() {
       {beams.map(([x, top, t], i) => (
         <T key={t} x={x - 1.2} y={top - 0.72} w={2.4} s={18} f="semi" c={C.white} al="center" lh={1.05} d={2.1 + i * 0.35}>{t.split("\n").map((l) => <span key={l}>{l}<br /></span>)}</T>
       ))}
-      {L.map(([t, x, y], i) => <T key={t} x={x - 0.8} y={y + 0.1} w={1.6} s={16} c={C.mint} al="center" d={2.5 + i * 0.15}>{t}</T>)}
-      <IqGlyph x={5.25} y={5.1} s={0.36} d={3.0} />
-      <T x={5.5} y={4.96} w={4.2} s={16} lh={1.05} d={3.1}><S f="semi" c={C.white}>Fabric IQ</S><S c={C.grey}>  Business concepts and relationships for AI</S></T>
+      {L.map(([t, x, y], i) => <T key={t} x={x - 0.8} y={i === 1 ? y - 0.42 : y + 0.1} w={1.6} s={16} c={C.mint} al="center" d={2.5 + i * 0.15}>{t}</T>)}
+      <Icon k="iq" x={4.72} y={5.21} size={0.38} d={3.0} glow="#4FCA8955" />
+      <T x={5.0} y={5.07} w={4.4} s={16} lh={1.05} d={3.1}><S f="semi" c={C.white}>Fabric IQ</S><S c={C.grey}>  Business concepts and relationships for AI</S></T>
       <T x={1.0} y={6.18} w={W - 2} s={16} al="center" d={0.6}>Trusted, governed foundation: shared data and definitions  ·  access, validation and monitoring</T>
       <T x={1.0} y={6.52} w={W - 2} s={14} c={C.grey} al="center" d={3.9}>Separate use cases: some need additional development, validation, services or costs</T>
     </>

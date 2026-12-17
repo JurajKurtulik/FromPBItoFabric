@@ -74,5 +74,9 @@
  "dataagent": {
   "path": "assets/fabric/dataagent.svg",
   "label": "Fabric Data Agent icon"
+ },
+ "iq": {
+  "path": "assets/fabric/iq.svg",
+  "label": "Fabric IQ icon"
  }
 }

@@ -70,9 +70,6 @@ button { font: inherit; }
 .chapter-mark .dots i { width: 8px; height: 8px; border-radius: 50%; background: #5E646B; display: block; transition: all .6s; }
 .chapter-mark .dots i.on { width: 13px; height: 13px; background: var(--ch); box-shadow: 0 0 14px var(--ch); }
 .chapter-mark b { margin-left: auto; font-weight: 400; }
-.beat-dots { position: absolute; right: 86px; top: 48px; display: flex; gap: 10px; z-index: 6; pointer-events: none; }
-.beat-dots i { width: 22px; height: 4px; border-radius: 2px; background: #3a3f46; transition: background .4s; }
-.beat-dots i.on { background: var(--ch); box-shadow: 0 0 10px var(--ch); }
 
 /* ---------- navigation ---------- */
 .navigation { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; z-index: 20;

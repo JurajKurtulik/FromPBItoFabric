@@ -2,7 +2,7 @@ import { C, Dot, G, Headline, Light, S, Svg, T, px } from "../visuals/kit";
 
 /** 07 — The listening instrument: a sonar sweep crosses the dial and the signals light up. */
 export default function S07() {
-  const W = 13.333, cx = W / 2, cy = 7.25, R = 4.75, hub = 1.15;
+  const W = 13.333, cx = W / 2, cy = 7.25, R = 4.75, hub = 1.75;
   const sectors: [string, (string | null)[], number[]][] = [
     ["Business", ["Slow decisions", "Inconsistent KPIs", "Demand for AI"], [152, 167, 146]],
     ["Technology", ["Refresh bottlenecks", "Duplicated data", "More systems"], [125, 131, 120]],
@@ -28,6 +28,15 @@ export default function S07() {
             <stop offset="0" stopColor={C.coral} stopOpacity="0.0" />
             <stop offset="1" stopColor={C.coral} stopOpacity="0.22" />
           </radialGradient>
+          <radialGradient id="hubFill" cx={px(cx)} cy={px(cy - 0.35)} r={px(hub)} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#3B1C29" />
+            <stop offset="0.65" stopColor="#21141B" />
+            <stop offset="1" stopColor="#181015" />
+          </radialGradient>
+          <linearGradient id="hubRim" x1="0" y1={px(cy - hub)} x2="0" y2={px(cy)} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor={C.coral} />
+            <stop offset="1" stopColor={C.coral} stopOpacity="0.35" />
+          </linearGradient>
         </defs>
         <G d0={0.2}>
           <path d={arc(R)} fill="none" stroke={C.ice} strokeOpacity={0.6} strokeWidth={2.5} />
@@ -43,7 +52,10 @@ export default function S07() {
           <line x1={px(cx)} y1={px(cy)} x2={px(cx - R * Math.cos(0.42))} y2={px(cy - R * Math.sin(0.42))} stroke={C.coral} strokeOpacity={0.7} strokeWidth={2.5} />
         </g>
         <G d0={0.4} from="scale" origin={[cx, cy]}>
-          <path d={`M${px(cx - hub)} ${px(cy)}C${px(cx - hub)} ${px(cy - hub * 1.33)} ${px(cx + hub)} ${px(cy - hub * 1.33)} ${px(cx + hub)} ${px(cy)}Z`} fill="#1A1216" stroke={C.coral} strokeWidth={3} />
+          {/* the hub: a true circle rising from the dial's base — soft breathing halo, tinted core, fine inner ring */}
+          <circle cx={px(cx)} cy={px(cy)} r={px(hub + 0.06)} fill="none" stroke={C.coral} strokeWidth={14} filter="url(#glow10)" className="breathe" opacity={0.35} />
+          <circle cx={px(cx)} cy={px(cy)} r={px(hub)} fill="url(#hubFill)" stroke="url(#hubRim)" strokeWidth={2.5} />
+          <circle cx={px(cx)} cy={px(cy)} r={px(hub - 0.13)} fill="none" stroke={C.coral} strokeOpacity={0.22} strokeWidth={1.2} />
         </G>
         {sectors.map(([, sig, angs]) => sig.map((t, ti) => {
           if (!t) return null;
@@ -51,7 +63,7 @@ export default function S07() {
           return <Dot key={t} x={cx + tiers[ti] * Math.cos(a)} y={cy - tiers[ti] * Math.sin(a)} r={0.05} c={C.coral} glow={C.coral} pulse d0={when(angs[ti])} />;
         }))}
       </Svg>
-      <T x={cx - 1.3} y={cy - 0.9} w={2.6} s={20} f="semi" c={C.white} al="center" lh={1.04} d={0.7}>Signals,<br /><S c={C.coral}>not prescriptions</S></T>
+      <T x={cx - 1.5} y={cy - 1.22} w={3.0} s={20} f="semi" c={C.white} al="center" lh={1.08} d={0.7}>Signals,<br /><S c={C.coral}>not prescriptions</S></T>
       {sectors.map(([name, sig, angs], si) => {
         const mid = 180 - (si * 36 + 18), am = (mid * Math.PI) / 180;
         const nx = cx + (R + 0.32) * Math.cos(am), ny = cy - (R + 0.32) * Math.sin(am);

@@ -52,8 +52,6 @@ export default function S19() {
       <T x={3.4} y={by - 0.19} w={6.5} s={16} c={C.coralLt} d={1.3}>Free trial or standalone PPU alone — does not qualify</T>
       <T x={0.6} y={5.42} w={12.13} s={20} d={lit + 0.3}><S f="semi" c={C.white}>No separate per-user Copilot add-on</S><S c={C.grey}>     ·     </S><S f="semi" c={C.white}>Eligible paid F2+ (or qualifying P) capacity</S></T>
       <T x={0.6} y={5.86} w={12.13} s={16} d={lit + 0.5}>Power BI licensing and permissions still apply   ·   Copilot consumes capacity   ·   Region, admin settings and access required</T>
-      <Pill x={0.6} y={6.37} grad={[C.blue, C.violet, C.magenta]} s={12} d={lit + 0.8}>Live demo</Pill>
-      <T x={2.15} y={6.36} w={9} s={16} c={C.grey} d={lit + 0.9}>Summarize  →  ask about gross margin by category  →  verify against the report</T>
     </>
   );
 }

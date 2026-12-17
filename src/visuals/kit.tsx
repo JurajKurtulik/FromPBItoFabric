@@ -313,13 +313,3 @@ export function Shade({ items }: { items: { x: number; y: number; rx: number; ry
 }
 
 /** Fabric IQ shown as a neutral concept-lattice glyph (no logo) */
-export function IqGlyph({ x, y, s = 0.42, d = 0, b = 0 }: { x: number; y: number; s?: number; d?: number; b?: number }) {
-  return (
-    <Appear d={d} b={b} from="scale" style={{ left: px(x - s / 2), top: px(y - s / 2), width: px(s), height: px(s) }}>
-      <svg viewBox="0 0 40 40" width="100%" height="100%" aria-label="Fabric IQ (concept)">
-        <g stroke="#B9A6EE" strokeWidth="2" fill="none" opacity=".9"><path d="M8 28L20 10L32 28Z" /><path d="M20 10L20 32" /></g>
-        {[[8, 28], [20, 10], [32, 28], [20, 32]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r="4.2" fill={i === 1 ? "#9472C9" : "#4598D0"} stroke="#E6DBFF" strokeWidth="1.2" />)}
-      </svg>
-    </Appear>
-  );
-}

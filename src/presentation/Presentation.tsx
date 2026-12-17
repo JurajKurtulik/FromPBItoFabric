@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { sceneComponents } from "../scenes";
 import { chapters, scenes, TOTAL } from "../content/scenes";
@@ -9,9 +9,21 @@ import { NotesOverlay, Overlay, useTimer } from "./Overlay";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Plays a scene's build steps on their own, at the times listed in scenes.ts. */
+function AutoSteps({ index, reduced, children }: { index: number; reduced: boolean; children: ReactNode }) {
+  const times = scenes[index].steps ?? [];
+  const [step, setStep] = useState(reduced ? times.length : 0);
+  useEffect(() => {
+    if (reduced) { setStep(times.length); return; }
+    const timers = times.map((t, i) => setTimeout(() => setStep((s) => Math.max(s, i + 1)), t * 1000));
+    return () => timers.forEach(clearTimeout);
+  }, [index, reduced]);
+  return <BeatCtx.Provider value={step}>{children}</BeatCtx.Provider>;
+}
+
 export default function Presentation() {
   const nav = useNavigation();
-  const { scene, beat, direction, overlay, setOverlay } = nav;
+  const { scene, direction, overlay, setOverlay } = nav;
   const reduced = useReducedMotion();
   const [scale, setScale] = useState(() => Math.min(innerWidth / 1920, innerHeight / 1080));
   const [active, setActive] = useState(true);
@@ -52,7 +64,7 @@ export default function Presentation() {
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.985, x: -30 * direction, transition: { duration: 0.6, ease: EASE } }}
             transition={{ duration: reduced ? 0 : 0.9, ease: EASE }}>
-            <BeatCtx.Provider value={beat}><Scene /></BeatCtx.Provider>
+            <AutoSteps index={scene} reduced={Boolean(reduced)}><Scene /></AutoSteps>
           </motion.section>
         </AnimatePresence>
         {scene > 0 && scene < TOTAL - 1 && (
@@ -62,17 +74,12 @@ export default function Presentation() {
             <b>{pad(scene + 1)}</b>
           </div>
         )}
-        {scenes[scene].beats > 1 && (
-          <div className="beat-dots" aria-hidden="true">
-            {Array.from({ length: scenes[scene].beats }).map((_, i) => <i key={i} className={i <= beat ? "on" : ""} />)}
-          </div>
-        )}
       </main>
 
       <nav className={"navigation" + (!active ? " dim" : "")} aria-label="Presentation controls" inert={overlay ? true : undefined}>
-        <button aria-label="Previous" disabled={scene === 0 && beat === 0} onClick={nav.prev}>←</button>
+        <button aria-label="Previous" disabled={scene === 0} onClick={nav.prev}>←</button>
         <span aria-live="polite" className="counter"><b>{pad(scene + 1)}</b> / {TOTAL}<em>{ch.name}</em></span>
-        <button aria-label="Next" disabled={scene === TOTAL - 1 && beat === scenes[TOTAL - 1].beats - 1} onClick={nav.next}>→</button>
+        <button aria-label="Next" disabled={scene === TOTAL - 1} onClick={nav.next}>→</button>
         <div className="nav-extra">
           <button onClick={() => setOverlay("overview")} aria-label="Overview (O)">Overview</button>
           {presenterMode && <button onClick={() => setOverlay("notes")} aria-label="Speaker notes (N)">Notes</button>}
@@ -80,10 +87,10 @@ export default function Presentation() {
         </div>
       </nav>
       <div className="progress" role="progressbar" aria-label="Presentation progress" aria-valuemin={1} aria-valuemax={TOTAL} aria-valuenow={scene + 1}>
-        <div style={{ width: `${((scene + (beat + 1) / scenes[scene].beats) / TOTAL) * 100}%` }} />
+        <div style={{ width: `${((scene + 1) / TOTAL) * 100}%` }} />
       </div>
 
-      {overlay === "notes" && presenterMode && <NotesOverlay index={scene} beat={beat} elapsed={elapsed} close={() => setOverlay(null)} />}
+      {overlay === "notes" && presenterMode && <NotesOverlay index={scene} elapsed={elapsed} close={() => setOverlay(null)} />}
       {overlay === "overview" && (
         <Overlay title="Overview" close={() => setOverlay(null)} wide>
           <h2>Beyond Power BI <span>· Unlocking the Microsoft Fabric Opportunity</span></h2>

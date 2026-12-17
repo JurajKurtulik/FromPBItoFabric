@@ -23,7 +23,6 @@ export default function S31() {
       ]} />
       {journey && <Plate src="b5" reveal={STAR} d0={2.2} />}
       {journey && <FlowSparks ox={px(STAR[0])} oy={px(STAR[1])} delay={3.2} reach={520} down={430} up={330} count={46} />}
-      <Pill x={0.6} y={0.52} grad={[C.teal, C.blue, C.violet, C.coral]} s={12} d={0.05}>Live demonstration</Pill>
       <Headline s={40} w={12.2} d={0.15}>From a business requirement to a Fabric solution</Headline>
       <T x={0.6} y={1.9} w={5} s={14} f="semi" c={C.grey} ls={0.17} d={0.5}>NORTHSTAR BUSINESS BRIEF</T>
       <T x={0.6} y={2.22} w={9.8} s={22} it lh={1.1} d={0.7}>“Understand sales and gross margin by product, customer and region — without duplicate invoice lines inflating revenue.”</T>

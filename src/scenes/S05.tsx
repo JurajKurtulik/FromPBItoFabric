@@ -22,13 +22,14 @@ export default function S05() {
         ))}
         {lanes.map((ly, i) => {
           const x = knotX;
-          const knot = `M${px(x - 0.2)} ${px(ly)}C${px(x + 0.16)} ${px(ly)} ${px(x + 0.26)} ${px(ly - 0.34)} ${px(x + 0.03)} ${px(ly - 0.36)}C${px(x - 0.2)} ${px(ly - 0.36)} ${px(x - 0.16)} ${px(ly)} ${px(x + 0.5)} ${px(ly)}`;
-          const lane = flowD([erp[0] + 0.46, erp[1]], [knotX - 0.2, ly], 0.55);
+          // one continuous thread: ERP → a smooth, tangent-continuous curl (the repeated preparation) → the chip
+          const P = (dx: number, dy: number) => `${px(x + dx)} ${px(ly + dy)}`;
+          const curl = `C${P(-0.05, 0)} ${P(0.22, -0.08)} ${P(0.2, -0.26)}C${P(0.18, -0.44)} ${P(-0.18, -0.46)} ${P(-0.2, -0.26)}C${P(-0.22, -0.08)} ${P(0.05, 0)} ${P(0.45, 0)}`;
+          const lane = flowD([erp[0] + 0.46, erp[1]], [x - 0.45, ly], 0.55) + curl + `L${px(recX - 1.05)} ${px(ly)}`;
           return (
             <g key={i}>
-              <Thread d={lane} c="#C08A9A" w={1.6} d0={0.6 + i * 0.15} pulse={1} pulseDur={3.3} pulseColor={C.coral} />
-              <Thread d={knot} c={C.coral} w={1.6} d0={1.1 + i * 0.15} dur={0.8} />
-              <Thread d={lineD([[x + 0.5, ly], [recX - 1.05, ly]])} c="#C08A9A" w={1.6} glow={false} d0={1.4 + i * 0.15} dur={0.5} />
+              <Thread d={lane} c="#C08A9A" grad={["#B07C8D", "#D88DA4", "#C08A9A"]} gx={[erp[0], recX - 1.05]} w={1.6} d0={0.6 + i * 0.15} dur={1.8}
+                pulse={1} pulseDur={4.2} pulseColor={C.coral} />
               <Thread d={lineD([[recX + 1.0, ly], [pbiX - 0.3, ly]])} c="#C08A9A" w={1.6} glow={false} d0={1.9 + i * 0.15} dur={0.6}
                 pulse={1} pulseDur={2.8} pulseColor={C.coral} />
             </g>

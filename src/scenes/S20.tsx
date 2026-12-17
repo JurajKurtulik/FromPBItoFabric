@@ -42,9 +42,7 @@ export default function S20() {
         </div>
       ))}
       <T x={ag[0] + 1.8} y={1.93} w={12.73 - ag[0] - 1.8} s={14} c={C.grey} al="right" d={3.2}>Copilot Studio · Microsoft 365 Copilot · MCP clients — own requirements</T>
-      <T x={0.6} y={5.62} w={9.2} s={16} d={3.4}>Paid F2+ or qualifying P capacity  ·  tenant settings and permissions  ·  not supported on trial</T>
-      <Pill x={0.6} y={6.06} grad={[C.blue, C.violet, C.magenta]} s={12} d={3.6}>Live demo</Pill>
-      <T x={2.15} y={6.05} w={8.4} s={16} c={C.grey} d={3.7}>Net revenue by region  →  follow up on margin  →  check against approved figures</T>
+      <T x={0.6} y={6.12} w={9.2} s={16} d={3.4}>Paid F2+ or qualifying P capacity  ·  tenant settings and permissions  ·  not supported on trial</T>
       <T x={7.0} y={6.48} w={5.73} s={14} c={C.grey} al="right" d={3.0}>Only the sources you choose — not a search of everything</T>
     </>
   );

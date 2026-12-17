@@ -28,7 +28,7 @@ export function Overlay({ title, close, children, wide }: { title: string; close
 }
 
 /** Speaker notes — only mounted in presenter mode (?presenter). Notes are loaded on demand. */
-export function NotesOverlay({ index, beat, elapsed, close }: { index: number; beat: number; elapsed: number; close: () => void }) {
+export function NotesOverlay({ index, elapsed, close }: { index: number; elapsed: number; close: () => void }) {
   const [notes, setNotes] = useState<string[] | null>(null);
   useEffect(() => { void import("../content/notes.json").then((m) => setNotes(m.default as string[])); }, []);
   const text = notes?.[index] ?? "Loading…";
@@ -36,7 +36,6 @@ export function NotesOverlay({ index, beat, elapsed, close }: { index: number; b
     <Overlay title="Speaker notes" close={close}>
       <div className="notes-meta">
         {String(index + 1).padStart(2, "0")} / {scenes.length}
-        {scenes[index].beats > 1 && <> · beat {beat + 1}/{scenes[index].beats}</>}
         {" · "}{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} elapsed
       </div>
       <h2>{scenes[index].title}</h2>

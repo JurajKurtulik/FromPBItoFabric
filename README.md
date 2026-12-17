@@ -8,8 +8,8 @@ A live, animated web edition of the TD SYNNEX partner enablement webinar. 31 sce
 
 | Key | Action |
 |---|---|
-| → · Space · Enter · PageDown | Next build step, then next scene |
-| ← · Backspace · PageUp | Previous build step or scene |
+| → · Space · Enter · PageDown | Next scene |
+| ← · Backspace · PageUp | Previous scene |
 | Home / End | First / last scene |
 | O | Overview of all scenes, grouped by chapter |
 | F | Full screen |
@@ -18,26 +18,13 @@ A live, animated web edition of the TD SYNNEX partner enablement webinar. 31 sce
 
 You can also click the stage to advance, or click its left fifth to go back. The navigation bar fades out when the mouse and keyboard are idle.
 
-**Deep links:** `#/12` opens scene 12, and `#/23/2` opens scene 23 at build step 2.
+**Deep links:** `#/12` opens scene 12.
 
-### Build steps
-
-Most scenes animate fully on entry. These scenes reveal in steps, shown by the dots in the top-right corner:
-
-| Scene | Steps |
-|---|---|
-| 6 | 3 |
-| 13 | 2 |
-| 16 | 3 |
-| 23 | 3 |
-| 30 | 4 |
-| 31 | 3 |
-
-Going back into a scene shows it fully built.
+Every scene plays its whole build sequence automatically on entry, so a single **Next** moves to the next scene. The timings of multi-stage scenes are listed as `steps` in `src/content/scenes.ts`.
 
 ### Presenter mode
 
-Add `?presenter` to the URL to enable the speaker-notes overlay (**N**). It shows the notes, the current build step, an elapsed timer and the next scene's title:
+Add `?presenter` to the URL to enable the speaker-notes overlay (**N**). It shows the notes, an elapsed timer and the next scene's title:
 
 ```
 https://jurajkurtulik.github.io/FromPBItoFabric/?presenter#/1
@@ -71,7 +58,7 @@ To deploy automatically on every push instead:
 - **Layers:**
   - `src/motion`: a canvas ambient field, tinted per chapter, and light sparks streaming from an origin.
   - `src/visuals/kit.tsx`: shared primitives. Text, chips, icons, threads that draw themselves with travelling light pulses, revealed and drifting image plates, counters and light glows.
-  - `src/scenes/S01–S31.tsx`: one component per scene. Each reads the current build step from context.
+  - `src/scenes/S01–S31.tsx`: one component per scene. Multi-stage scenes advance their build steps on a timer.
 - **Reduced motion:** with `prefers-reduced-motion`, scenes appear fully built and the ambient motion stops.
 
 ## Content and assets
@@ -79,7 +66,7 @@ To deploy automatically on every push instead:
 - **Fictional customer:** Northstar Distribution is fictional. All its figures (revenue, users, capacity examples) are illustrative.
 - **Licensing statements:** these reflect the deck at the time of writing. Check current Microsoft documentation and pricing before you present.
 - **Product icons:** from the official [`@fabric-msft/svg-icons`](https://www.npmjs.com/package/@fabric-msft/svg-icons) package (MIT, see `public/assets/fabric/LICENSE`).
-- **Fabric IQ:** shown as a neutral concept glyph, because no public icon is used.
+- **Fabric IQ icon:** Microsoft's product icon, used to refer to the product.
 - **Hero light renders:** original Blender renders made for this presentation.
 - **Font:** text is set in Segoe UI where it is installed. Elsewhere it falls back to the bundled [Selawik](https://github.com/microsoft/Selawik) (SIL Open Font License, see `public/fonts/OFL.txt`).
 

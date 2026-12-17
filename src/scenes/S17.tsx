@@ -58,7 +58,6 @@ export default function S17() {
           <T x={ax + 0.55} y={y + 0.46} w={12.73 - ax - 0.55} s={16} lh={1.08} d={1.75 + i * 0.4} from="right">{d}</T>
         </div>
       ))}
-      <Pill x={ax + 0.55} y={6.42} grad={[C.mint, C.teal, C.cyan]} c="#06201C" d={3.0}>Optional walkthrough · up to 2 min</Pill>
     </>
   );
 }

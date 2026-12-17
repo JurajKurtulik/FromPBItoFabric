@@ -1,46 +1,35 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { scenes, TOTAL } from "../content/scenes";
+import { TOTAL } from "../content/scenes";
 
 export type OverlayKind = "notes" | "overview" | null;
 export const presenterMode = new URLSearchParams(location.search).has("presenter");
 
 const clampScene = (n: number) => Math.max(0, Math.min(TOTAL - 1, n));
-const parseHash = (): [number, number] => {
-  const m = location.hash.match(/^#\/(\d+)(?:\/(\d+))?$/);
-  if (!m) return [0, 0];
-  const s = clampScene(Number(m[1]) - 1);
-  const b = m[2] ? Math.max(0, Math.min(scenes[s].beats - 1, Number(m[2]) - 1)) : 0;
-  return [s, b];
+const parseHash = (): number => {
+  const m = location.hash.match(/^#\/(\d+)/);
+  return m ? clampScene(Number(m[1]) - 1) : 0;
 };
-const hashFor = (s: number, b: number) => (b > 0 ? `#/${s + 1}/${b + 1}` : `#/${s + 1}`);
+const hashFor = (s: number) => `#/${s + 1}`;
 
 export function useNavigation() {
-  const [[scene, beat], setPos] = useState<[number, number]>(parseHash);
+  const [scene, setScene] = useState<number>(parseHash);
   const [direction, setDirection] = useState(1);
   const [overlay, setOverlay] = useState<OverlayKind>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const [notice, setNotice] = useState("");
-  const pos = useRef<[number, number]>([scene, beat]);
-  pos.current = [scene, beat];
+  const pos = useRef(scene);
+  pos.current = scene;
 
-  const go = useCallback((s: number, b = 0) => {
+  const go = useCallback((s: number) => {
     const ns = clampScene(s);
-    const nb = Math.max(0, Math.min(scenes[ns].beats - 1, b));
-    setDirection(ns >= pos.current[0] ? 1 : -1);
-    setPos([ns, nb]);
-    history.replaceState(null, "", hashFor(ns, nb));
+    if (ns === pos.current) return;
+    setDirection(ns > pos.current ? 1 : -1);
+    setScene(ns);
+    history.replaceState(null, "", hashFor(ns));
   }, []);
 
-  const next = useCallback(() => {
-    const [s, b] = pos.current;
-    if (b < scenes[s].beats - 1) go(s, b + 1);
-    else if (s < TOTAL - 1) go(s + 1, 0);
-  }, [go]);
-  const prev = useCallback(() => {
-    const [s, b] = pos.current;
-    if (b > 0) go(s, b - 1);
-    else if (s > 0) go(s - 1, scenes[s - 1].beats - 1); // entering backwards: fully built
-  }, [go]);
+  const next = useCallback(() => go(pos.current + 1), [go]);
+  const prev = useCallback(() => go(pos.current - 1), [go]);
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -54,13 +43,14 @@ export function useNavigation() {
 
   useEffect(() => {
     const onHash = () => {
-      const [s, b] = parseHash();
-      setPos([s, b]);
+      const s = parseHash();
+      setDirection(s >= pos.current ? 1 : -1);
+      setScene(s);
     };
     const onFull = () => setFullscreen(Boolean(document.fullscreenElement));
     addEventListener("hashchange", onHash);
     document.addEventListener("fullscreenchange", onFull);
-    if (!location.hash) history.replaceState(null, "", hashFor(scene, beat));
+    if (!location.hash) history.replaceState(null, "", hashFor(scene));
     return () => {
       removeEventListener("hashchange", onHash);
       document.removeEventListener("fullscreenchange", onFull);
@@ -102,12 +92,12 @@ export function useNavigation() {
         go(0);
       } else if (k === "end") {
         e.preventDefault();
-        go(TOTAL - 1, scenes[TOTAL - 1].beats - 1);
+        go(TOTAL - 1);
       }
     };
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
   }, [overlay, next, prev, go, toggleFullscreen]);
 
-  return { scene, beat, direction, go, next, prev, overlay, setOverlay, fullscreen, toggleFullscreen, notice };
+  return { scene, direction, go, next, prev, overlay, setOverlay, fullscreen, toggleFullscreen, notice };
 }
