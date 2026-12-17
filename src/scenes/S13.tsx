@@ -1,9 +1,9 @@
-import { useReducedMotion } from "framer-motion";
 import { C, Chip, Dot, G, Headline, Icon, Kicker, Light, NodeRing, S, Svg, T, Thread, flowD, lineD, px, useShown } from "../visuals/kit";
+import { useStill } from "../motion/still";
 
 /** 13 — Untangling. Beat 0: the Before tangle. Beat 1: the seam opens and the After braid forms and fans out. */
 export default function S13() {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const after = useShown(1);
   const seamX = 5.5, lanes = [3.05, 4.15, 5.25], depts = ["Sales", "Finance", "Logistics"];
   const src: [string, number][] = [["ERP", 3.5], ["CRM", 4.8]];

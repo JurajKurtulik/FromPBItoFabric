@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useStill } from "./still";
 
 const SPECTRUM = ["#F2C811", "#42B3AD", "#4598D0", "#9472C9", "#E77A9A"];
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -15,7 +15,7 @@ function spectrum(t: number) {
 export function FlowSparks({ ox, oy, count = 70, reach = 1300, down = 520, up = 300, delay = 1.2, intensity = 1 }:
   { ox: number; oy: number; count?: number; reach?: number; down?: number; up?: number; delay?: number; intensity?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   useEffect(() => {
     if (reduced) return;
     const cv = ref.current, c = cv?.getContext("2d");

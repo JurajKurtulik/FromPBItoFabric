@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { C, G, Kicker, Light, S, Svg, T, Thread, px, spline } from "../visuals/kit";
+import { useStill } from "../motion/still";
 
 const Q = "“Which product categories are driving the drop in margin — and which customers are involved?”";
 
 /** 18 — The question becomes the interface: the managing director's question types itself over a ghosted dashboard. */
 export default function S18() {
   const W = 13.333;
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const [n, setN] = useState(reduced ? Q.length : 0);
   useEffect(() => {
     if (reduced) return;

@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { C, Dot, EASE, Headline, Icon, Light, Pill, S, Svg, T, Thread, lineD, px } from "../visuals/kit";
+import { useStill } from "../motion/still";
 
 /** 19 — A series circuit: four switches close one by one; only then does current reach Copilot. */
 export default function S19() {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const cy = 3.95, xs = [2.45, 4.6, 6.75, 8.9], term = [11.55, cy] as const;
   const cond = ["Paid F2+ or qualifying P capacity", "Supported region", "Enabled by the admin", "Appropriate access"];
   const closeAt = (i: number) => 1.2 + i * 0.55;

@@ -13,7 +13,8 @@ A live, animated web edition of the TD SYNNEX partner enablement webinar. 31 sce
 | Home / End | First / last scene |
 | O | Overview of all scenes, grouped by chapter |
 | F | Full screen |
-| N | Speaker notes (presenter mode only) |
+| N | Speaker notes overlay (presenter mode only) |
+| P | Open the presenter window (presenter mode only) |
 | Esc | Close an overlay |
 
 You can also click the stage to advance, or click its left fifth to go back. The navigation bar fades out when the mouse and keyboard are idle.
@@ -22,15 +23,28 @@ You can also click the stage to advance, or click its left fifth to go back. The
 
 Every scene plays its whole build sequence automatically on entry, so a single **Next** moves to the next scene. The timings of multi-stage scenes are listed as `steps` in `src/content/scenes.ts`.
 
-### Presenter mode
+### Presenting with speaker notes on a second screen
 
-Add `?presenter` to the URL to enable the speaker-notes overlay (**N**). It shows the notes, an elapsed timer and the next scene's title:
+1. Open the deck with `?presenter`:
+   ```
+   https://jurajkurtulik.github.io/FromPBItoFabric/?presenter#/1
+   ```
+2. Press **P**, or click **Presenter view**, to open the presenter window. If the browser blocks pop-ups, allow them for the site. You can also open the same address with `?view=presenter` instead of `?presenter`.
+3. Drag the slides window to the projector or shared screen and press **F** for full screen. Keep the presenter window on your own screen.
 
-```
-https://jurajkurtulik.github.io/FromPBItoFabric/?presenter#/1
-```
+The presenter window shows:
+- the current slide, live
+- the next slide, fully built
+- the notes for the current slide, with adjustable size (**A− / A+** or **+ / −**)
+- elapsed time, with pause and reset
+- time spent on the current slide against its indicative time
+- the clock
 
-Audiences do not see notes without this flag. The repository is public, so the notes text is still readable in the source.
+Navigating in either window moves both. A clicker, or the arrow and Page keys, works in whichever window has focus.
+
+The two windows sync through the browser's `BroadcastChannel`, so they must be in the **same browser on the same computer**. No server is involved. In Teams or Zoom, share only the slides window.
+
+In `?presenter` mode, **N** also shows the notes as an overlay in the slides window itself. Audiences do not see notes without the flag. The repository is public, so the notes text is still readable in the source.
 
 ## Run and build
 
@@ -40,6 +54,7 @@ npm run dev        # local dev server
 npm run build      # type-check and build to dist/
 npm test           # structural checks (scenes, notes, assets, base path)
 npm run preview    # serve dist/ at http://127.0.0.1:4173/FromPBItoFabric/
+npm run test:presenter # two-window presenter sync test (needs preview running)
 npm run test:browser   # Playwright screenshots of every scene into .audit/qa (needs preview running and `npx playwright install chromium`)
 ```
 

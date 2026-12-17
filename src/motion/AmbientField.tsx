@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useStill } from "./still";
 
 const PALETTES: Record<number, string[]> = {
   1: ["#F2C811", "#FFE58A", "#CFD8E3"],
@@ -19,7 +19,7 @@ function seeded(seed: number) {
 /** Quiet drifting motes, tinted by chapter. Capped count, DPR <= 2, paused when hidden. */
 export function AmbientField({ chapter }: { chapter: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   useEffect(() => {
     const cv = ref.current;
     const c = cv?.getContext("2d");

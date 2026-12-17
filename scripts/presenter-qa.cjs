@@ -1,0 +1,44 @@
+// Presenter window QA: open with P, two-way sync, screenshots. Needs `npm run preview` (or pass a base URL).
+const { chromium } = require("playwright");
+const fs = require("fs");
+const base = process.argv[2] || "http://127.0.0.1:4173/FromPBItoFabric/";
+(async () => {
+  const out = ".audit/qa"; fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const errors = [];
+  const watch = (p, tag) => { p.on("console", (m) => m.type() === "error" && errors.push(tag + ": " + m.text())); p.on("pageerror", (e) => errors.push(tag + ": " + e)); };
+  const main = await ctx.newPage(); watch(main, "slides");
+  await main.goto(base + "?presenter#/16"); await main.waitForTimeout(1500);
+  const [pv] = await Promise.all([ctx.waitForEvent("page"), main.keyboard.press("p")]);
+  watch(pv, "presenter");
+  await pv.setViewportSize({ width: 1440, height: 900 });
+  await pv.waitForLoadState("networkidle"); await pv.waitForTimeout(9000);
+  const r = {};
+  r.presenterUrl = pv.url().replace(base, "");
+  r.openedAt = await pv.locator(".pv-pos b").textContent();
+  r.synced = (await pv.locator(".pv-sync.on").count()) === 1;
+  await pv.screenshot({ path: `${out}/presenter_16.png` });
+  await pv.keyboard.press("ArrowRight"); await pv.waitForTimeout(600);
+  r.slidesAfterPresenterNext = await main.evaluate(() => location.hash);
+  await main.keyboard.press("ArrowRight"); await main.waitForTimeout(600);
+  r.presenterAfterSlidesNext = await pv.locator(".pv-pos b").textContent();
+  await pv.locator(".pv-nav", { hasText: "Previous" }).click(); await pv.waitForTimeout(600);
+  r.slidesAfterPresenterPrevButton = await main.evaluate(() => location.hash);
+  await pv.keyboard.press("End"); await pv.waitForTimeout(9500);
+  r.slidesAfterEnd = await main.evaluate(() => location.hash);
+  await pv.screenshot({ path: `${out}/presenter_31.png` });
+  await pv.keyboard.press("Home"); await pv.waitForTimeout(7000);
+  await pv.setViewportSize({ width: 1920, height: 1080 }); await pv.waitForTimeout(800);
+  await pv.screenshot({ path: `${out}/presenter_01_1080.png` });
+  await main.close(); await pv.waitForTimeout(5600);
+  r.showsDisconnected = (await pv.locator(".pv-sync.on").count()) === 0;
+  // slides window without ?presenter: no P shortcut
+  const pub = await ctx.newPage(); await pub.goto(base + "#/3"); await pub.waitForTimeout(800);
+  let popped = false; ctx.once("page", () => (popped = true));
+  await pub.keyboard.press("p"); await pub.waitForTimeout(800);
+  r.publicPOpensWindow = popped;
+  await browser.close();
+  console.log(JSON.stringify(r, null, 1));
+  console.log(errors.length ? "ERRORS:\n" + [...new Set(errors)].join("\n") : "no console errors");
+})();

@@ -137,3 +137,45 @@ button { font: inherit; }
 @keyframes socket { to { background: #46C8DC; box-shadow: 0 0 16px #46C8DC; } }
 .principles { width: 100%; height: 100%; border-radius: 999px; background: #0A0C12; border: 2px solid #5C8FB8; color: #E8E6DF; font-size: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .mcp-strip i { animation: none; background: #46C8DC; } }
+
+/* ---------- presenter window (?view=presenter) ---------- */
+.still :is(.glow-breathe, .plate-drift img, .shimmer, .dash-flow, .breathe, .spin-slow, .caret, .twinkle, .sweep, .orbit, .float-y) { animation: none !important; }
+.presenter { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(300px, 40%) 1fr; grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px 24px; padding: 16px 22px 14px; background: #0B0D10; color: #E8E6DF; }
+.presenter button { background: #171A1F; border: 1px solid #2A2F36; color: #E8E6DF; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+.presenter button:hover:not(:disabled) { border-color: var(--ch); color: #fff; }
+.presenter button:disabled { opacity: .35; cursor: default; }
+.pv-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; padding-bottom: 12px; border-bottom: 1px solid #1E2228; }
+.pv-pos { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.pv-pos b { font-size: 34px; font-weight: 600; color: #fff; }
+.pv-pos span { font-size: 18px; color: #7C838B; }
+.pv-pos em { font-style: normal; margin-left: 14px; color: var(--ch); font-size: 16px; letter-spacing: .04em; }
+.pv-sync { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #D9A441; }
+.pv-sync i { width: 9px; height: 9px; border-radius: 50%; background: #D9A441; box-shadow: 0 0 8px #D9A441; }
+.pv-sync.on { color: #7FD6B2; }
+.pv-sync.on i { background: #42D49E; box-shadow: 0 0 8px #42D49E; }
+.pv-timers { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.pv-elapsed { display: flex; flex-direction: column; align-items: flex-end; font-size: 30px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; line-height: 1; margin-right: 6px; }
+.pv-elapsed small { font-size: 11px; font-weight: 400; color: #7C838B; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.pv-clock { font-size: 18px; color: #A7A9AC; font-variant-numeric: tabular-nums; margin-left: 10px; padding-left: 16px; border-left: 1px solid #2A2F36; }
+.pv-left { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
+.pv-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #7C838B; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-label span { text-transform: none; letter-spacing: 0; color: #C9CED3; font-size: 14px; }
+.pv-slide { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #030405; box-shadow: 0 0 0 1px #262B32; flex: none; }
+.pv-slide .pv-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; pointer-events: none; }
+.pv-next { width: 72%; }
+.pv-end { color: #7C838B; font-size: 16px; padding: 20px 0; }
+.pv-notes { display: flex; flex-direction: column; min-height: 0; }
+.pv-notes-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid #1E2228; }
+.pv-notes-head h1 { margin: 0; font-size: 24px; font-weight: 600; color: #fff; line-height: 1.2; }
+.pv-notes-meta { display: flex; align-items: center; justify-content: space-between; color: #A7A9AC; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pv-notes-meta .over { color: #E77A9A; }
+.pv-font { display: flex; gap: 6px; }
+.pv-notes-text { flex: 1; overflow: auto; padding: 14px 10px 30px 0; line-height: 1.5; color: #ECEAE4; }
+.pv-notes-text p { margin: 0 0 .85em; }
+.pv-notes-text .pv-cue { color: #9AA1A9; font-style: italic; font-size: .82em; }
+.pv-notes-text .pv-transition { color: var(--ch); font-size: .9em; }
+.pv-bottom { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding-top: 12px; border-top: 1px solid #1E2228; color: #6B7178; font-size: 12px; }
+.pv-bottom span { flex: 1; text-align: center; }
+.presenter .pv-nav { padding: 12px 26px; font-size: 16px; }
+.presenter .pv-nav.primary { background: color-mix(in srgb, var(--ch) 22%, #171A1F); border-color: var(--ch); color: #fff; }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TOTAL } from "../content/scenes";
+import { openSync, presenterUrl } from "./sync";
 
 export type OverlayKind = "notes" | "overview" | null;
 export const presenterMode = new URLSearchParams(location.search).has("presenter");
@@ -30,6 +31,26 @@ export function useNavigation() {
 
   const next = useCallback(() => go(pos.current + 1), [go]);
   const prev = useCallback(() => go(pos.current - 1), [go]);
+
+  // presenter window: report the slide on screen, follow its navigation
+  const sync = useRef<BroadcastChannel | null>(null);
+  useEffect(() => {
+    const ch = openSync((m) => {
+      if (m.t === "goto") go(m.scene);
+      else if (m.t === "hello") ch?.postMessage({ t: "state", scene: pos.current });
+    });
+    sync.current = ch;
+    return () => ch?.close();
+  }, [go]);
+  useEffect(() => { sync.current?.postMessage({ t: "state", scene }); }, [scene]);
+
+  const openPresenter = useCallback(() => {
+    const w = window.open(presenterUrl(), "from-pbi-to-fabric-presenter", "popup,width=1360,height=860");
+    if (!w) {
+      setNotice("Pop-up blocked: allow pop-ups for this site, or open the same address with ?view=presenter in a new window.");
+      setTimeout(() => setNotice(""), 7000);
+    } else w.focus();
+  }, []);
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -74,6 +95,11 @@ export function useNavigation() {
         setOverlay((x) => (x === v ? null : v));
         return;
       }
+      if (k === "p" && presenterMode) {
+        e.preventDefault();
+        openPresenter();
+        return;
+      }
       if (k === "f") {
         e.preventDefault();
         void toggleFullscreen();
@@ -97,7 +123,7 @@ export function useNavigation() {
     };
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
-  }, [overlay, next, prev, go, toggleFullscreen]);
+  }, [overlay, next, prev, go, toggleFullscreen, openPresenter]);
 
-  return { scene, direction, go, next, prev, overlay, setOverlay, fullscreen, toggleFullscreen, notice };
+  return { scene, direction, go, next, prev, overlay, setOverlay, fullscreen, toggleFullscreen, openPresenter, notice };
 }

@@ -1,7 +1,8 @@
 /* Scene kit: inch-based layout (1in = 144px on the 1920x1080 stage), pt-based type (1pt = 2px),
    and choreography props on every element: d = delay (s), b = beat at which it appears. */
 import { createContext, useContext, useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
-import { animate, motion, useReducedMotion } from "framer-motion";
+import { animate, motion } from "framer-motion";
+import { useStill } from "../motion/still";
 import manifest from "../../public/assets/manifest.json";
 
 export const I = 144;
@@ -28,7 +29,7 @@ const OFF: Record<string, object> = {
 export function Appear({ d = 0, b = 0, from = "up", dur = 0.9, style, className, children }:
   Anim & { style?: CSSProperties; className?: string; children?: ReactNode }) {
   const shown = useShown(b);
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const off = OFF[from];
   const hidden = { opacity: 0, ...off };
   const vis = { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" };
@@ -148,7 +149,7 @@ export function Thread({ d, c = C.teal, w = 1.8, grad, gx, op = 1, glow = true, 
   arrow?: boolean; pulse?: number; pulseDur?: number; pulseColor?: string; d0?: number; dur?: number; b?: number; cap?: "round" | "butt";
 }) {
   const shown = useShown(b);
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const id = useId().replace(/:/g, "");
   const stroke = grad ? `url(#g${id})` : c;
   const anim = dash
@@ -188,7 +189,7 @@ export function Thread({ d, c = C.teal, w = 1.8, grad, gx, op = 1, glow = true, 
 export function Dot({ x, y, r, c, glow, stroke, sw = 1.5, d0 = 0, b = 0, op = 1, pulse }:
   { x: number; y: number; r: number; c?: string; glow?: string; stroke?: string; sw?: number; d0?: number; b?: number; op?: number; pulse?: boolean }) {
   const shown = useShown(b);
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   return (
     <motion.g initial={{ opacity: 0, scale: 0.2 }} animate={shown ? { opacity: op, scale: 1 } : { opacity: 0, scale: 0.2 }}
       transition={{ duration: reduced ? 0 : 0.7, delay: reduced || !shown ? 0 : d0, ease: EASE }}
@@ -203,7 +204,7 @@ export function Dot({ x, y, r, c, glow, stroke, sw = 1.5, d0 = 0, b = 0, op = 1,
 export function G({ children, d0 = 0, b = 0, op = 1, from = "fade", origin }:
   { children: ReactNode; d0?: number; b?: number; op?: number; from?: "fade" | "scale" | "up" | "down"; origin?: Pt }) {
   const shown = useShown(b);
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const hid = { opacity: 0, ...(from === "scale" ? { scale: 0.6 } : from === "up" ? { y: 30 } : from === "down" ? { y: -30 } : {}) };
   return (
     <motion.g initial={hid} animate={shown ? { opacity: op, scale: 1, y: 0 } : hid}
@@ -269,7 +270,7 @@ export function Light({ base, glows }: { base: string; glows: Glow[] }) {
 /** rendered hero plate (Blender artwork), screen-blended, optional reveal from a point and slow drift */
 export function Plate({ src, x = 0, y = 0, w = 13.333, op = 1, reveal, drift = true, shimmer, d0 = 0 }:
   { src: string; x?: number; y?: number; w?: number; op?: number; reveal?: [number, number]; drift?: boolean; shimmer?: boolean; d0?: number }) {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const url = `${import.meta.env.BASE_URL}assets/hero/${src}_2560.webp`;
   const at = reveal ? `${(reveal[0] / w) * 100}% ${(reveal[1] / (w * 9 / 16)) * 100}%` : "50% 50%";
   return (
@@ -287,7 +288,7 @@ export function Plate({ src, x = 0, y = 0, w = 13.333, op = 1, reveal, drift = t
 /** number that counts up when its beat is reached */
 export function Counter({ to, dec = 0, prefix = "", suffix = "", d = 0, dur = 1.8, b = 0 }:
   { to: number; dec?: number; prefix?: string; suffix?: string; d?: number; dur?: number; b?: number }) {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const shown = useShown(b);
   const [v, setV] = useState(reduced ? to : 0);
   useEffect(() => {

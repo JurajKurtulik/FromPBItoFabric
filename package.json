@@ -10,7 +10,8 @@
     "test": "node scripts/validate.mjs",
     "test:browser": "node scripts/qa.cjs",
     "shoot": "node scripts/shoot.cjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "test:presenter": "node scripts/presenter-qa.cjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",

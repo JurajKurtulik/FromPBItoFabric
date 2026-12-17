@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { C, G, Headline, Icon, Light, Pill, Plate, S, Shade, Svg, T, px, type IconKey } from "../visuals/kit";
+import { useStill } from "../motion/still";
 
 /** 17 — The foundation, inspected: layers stack up on the woven floor; a lineage light descends through them. */
 export default function S17() {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const cx = 3.25, hw = 1.5, hd = 0.42, y0 = 6.3, step = 0.64;
   const L: [string, string][] = [["Source systems", C.ice], ["Raw · Bronze", C.bronze], ["Clean · Silver", C.silver], ["Curated · Gold", C.champagne], ["Semantic model", C.gold], ["Reports & future AI", C.violet]];
   const DW = 4.4, pw = DW / (0.9351 - 0.0649), ph = (pw * 9) / 16;

@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { C, Dot, EASE, G, Headline, Light, Pill, S, Svg, T, Thread, lineD, px, spline, useShown } from "../visuals/kit";
+import { useStill } from "../motion/still";
 
 /** 16 — Above and below the waterline. Beat 0: the polished dashboard. Beat 1: the validation gates.
  *  Beat 2: the duplicate invoice line travels down the pipeline, is caught at the uniqueness gate and diverted to quarantine. */
 export default function S16() {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const caughtBeat = useShown(2);
   const wl = 3.42, py = 4.62;
   const gates: [string, number][] = [["Required fields", 2.35], ["Unique invoice-line\nkeys", 4.45], ["Valid dates", 6.4], ["Customer references", 8.2], ["Source-to-target totals", 10.0]];

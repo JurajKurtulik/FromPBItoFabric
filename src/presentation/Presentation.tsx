@@ -1,30 +1,21 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AutoSteps } from "./AutoSteps";
+import { AnimatePresence, motion } from "framer-motion";
 import { sceneComponents } from "../scenes";
 import { chapters, scenes, TOTAL } from "../content/scenes";
 import { AmbientField } from "../motion/AmbientField";
-import { BeatCtx, EASE } from "../visuals/kit";
+import { EASE } from "../visuals/kit";
 import { presenterMode, useNavigation } from "./useNavigation";
 import { NotesOverlay, Overlay, useTimer } from "./Overlay";
+import { useStill } from "../motion/still";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Plays a scene's build steps on their own, at the times listed in scenes.ts. */
-function AutoSteps({ index, reduced, children }: { index: number; reduced: boolean; children: ReactNode }) {
-  const times = scenes[index].steps ?? [];
-  const [step, setStep] = useState(reduced ? times.length : 0);
-  useEffect(() => {
-    if (reduced) { setStep(times.length); return; }
-    const timers = times.map((t, i) => setTimeout(() => setStep((s) => Math.max(s, i + 1)), t * 1000));
-    return () => timers.forEach(clearTimeout);
-  }, [index, reduced]);
-  return <BeatCtx.Provider value={step}>{children}</BeatCtx.Provider>;
-}
 
 export default function Presentation() {
   const nav = useNavigation();
   const { scene, direction, overlay, setOverlay } = nav;
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const [scale, setScale] = useState(() => Math.min(innerWidth / 1920, innerHeight / 1080));
   const [active, setActive] = useState(true);
   const elapsed = useTimer();
@@ -83,6 +74,7 @@ export default function Presentation() {
         <div className="nav-extra">
           <button onClick={() => setOverlay("overview")} aria-label="Overview (O)">Overview</button>
           {presenterMode && <button onClick={() => setOverlay("notes")} aria-label="Speaker notes (N)">Notes</button>}
+          {presenterMode && <button onClick={nav.openPresenter} aria-label="Open presenter view (P)">Presenter view</button>}
           <button onClick={() => void nav.toggleFullscreen()} aria-label="Toggle fullscreen (F)">{nav.fullscreen ? "Exit full screen" : "Full screen"}</button>
         </div>
       </nav>
@@ -94,7 +86,7 @@ export default function Presentation() {
       {overlay === "overview" && (
         <Overlay title="Overview" close={() => setOverlay(null)} wide>
           <h2>Beyond Power BI <span>· Unlocking the Microsoft Fabric Opportunity</span></h2>
-          <p className="shortcut-help">→ / Space: next · ← back · Home / End · F full screen · O overview{presenterMode ? " · N notes" : ""} · Esc close</p>
+          <p className="shortcut-help">→ / Space: next · ← back · Home / End · F full screen · O overview{presenterMode ? " · N notes · P presenter view" : ""} · Esc close</p>
           <div className="overview-grid">
             {chapters.map((c) => (
               <section key={c.n} style={{ ["--c" as string]: c.color }}>

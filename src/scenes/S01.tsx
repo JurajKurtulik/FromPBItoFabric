@@ -1,14 +1,15 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Appear, C, EASE, Light, Plate, px, T, S } from "../visuals/kit";
 import { FlowSparks } from "../motion/FlowSparks";
+import { useStill } from "../motion/still";
 
 // Weave origin inside the rendered plate (normalised), from the Blender render metadata
 const ORIGIN = [0.588, 0.371];
 
 /** 01 — "The point becomes a fabric." */
 export default function S01() {
-  const reduced = useReducedMotion();
+  const reduced = useStill();
   const dot = useRef<HTMLSpanElement>(null);
   const [o, setO] = useState<[number, number]>([px(7.84), px(2.78)]);
   useLayoutEffect(() => {
